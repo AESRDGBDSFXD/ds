@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Решение задач на JavaScript</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .task-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .task-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #2575fc;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        .task-description {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus,
+        select:focus {
+            border-color: #2575fc;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 117, 252, 0.2);
+        }
+        
+        button {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        button:hover {
+            background: #1a68e8;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #2575fc;
+        }
+        
+        .result-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2575fc;
+        }
+        
+        .tree-visualization {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f0f7ff;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .tasks-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Решение задач на JavaScript</h1>
+            <p class="description">Интерактивная демонстрация алгоритмов с возможностью ввода данных</p>
+        </header>
+
+        <div class="tasks-grid">
+            <!-- Задача 1: Обратный порядок слов -->
+            <div class="task-card">
+                <h2 class="task-title">1. Обратный порядок слов</h2>
+                <p class="task-description">Функция изменяет порядок слов в строке на обратный.</p>
+
+                <div class="input-group">
+                    <label for="inputString">Введите строку:</label>
+                    <input type="text" id="inputString" value="Hello World JavaScript Programming">
+                </div>
+
+                <button onclick="runReverseWords()">Выполнить</button>
+
+                <div class="result" id="result1">
+                    <div class="result-title">Результат:</div>
+                    <div id="output1">Нажмите кнопку для выполнения</div>
+                </div>
+            </div>
+
+            <!-- Задача 2: Сумма четных чисел -->
+            <div class="task-card">
+                <h2 class="task-title">2. Сумма четных чисел</h2>
+                <p class="task-description">Вычисляет сумму всех четных чисел от 1 до n.</p>
+
+                <div class="input-group">
+                    <label for="inputN">Введите число n:</label>
+                    <input type="number" id="inputN" value="10" min="1">
+                </div>
+
+                <button onclick="runSumEvenNumbers()">Выполнить</button>
+
+                <div class="result" id="result2">
+                    <div class="result-title">Результат:</div>
+                    <div id="output2">Нажмите кнопку для выполнения</div>
+                </div>
+            </div>
+
+            <!-- Задача 3: Проверка палиндрома -->
+            <div class="task-card">
+                <h2 class="task-title">3. Проверка палиндрома</h2>
+                <p class="task-description">Проверяет, является ли последовательность чисел палиндромом.</p>
+
+                <div class="input-group">
+                    <label for="inputNumbers">Введите числа через запятую:</label>
+                    <input type="text" id="inputNumbers" value="1,2,3,2,1">
+                </div>
+
+                <button onclick="runIsNumberPalindrome()">Выполнить</button>
+
+                <div class="result" id="result3">
+                    <div class="result-title">Результат:</div>
+                    <div id="output3">Нажмите кнопку для выполнения</div>
+                </div>
+            </div>
+
+            <!-- Задача 4: Замена пробелов -->
+            <div class="task-card">
+                <h2 class="task-title">4. Замена пробелов</h2>
+                <p class="task-description">Заменяет пробелы в строке указанным символом.</p>
+
+                <div class="input-group">
+                    <label for="inputSpacesString">Введите строку:</label>
+                    <input type="text" id="inputSpacesString" value="This is a test string">
+                </div>
+
+                <div class="input-group">
+                    <label for="inputReplacement">Символ замены:</label>
+                    <input type="text" id="inputReplacement" value="_" maxlength="1">
+                </div>
+
+                <button onclick="runReplaceSpaces()">Выполнить</button>
+
+                <div class="result" id="result4">
+                    <div class="result-title">Результат:</div>
+                    <div id="output4">Нажмите кнопку для выполнения</div>
+                </div>
+            </div>
+
+            <!-- Задача 5: Обход дерева по уровням -->
+            <div class="task-card">
+                <h2 class="task-title">5. Обход дерева по уровням</h2>
+                <p class="task-description">Выполняет обход двоичного дерева по уровням.</p>
+
+                <div class="input-group">
+                    <label>Предустановленное дерево:</label>
+                    <div class="tree-visualization">
+                        1 / \ 2 3 / \ / \ 4 5 6 7
+                    </div>
+                </div>
+
+                <button onclick="runLevelOrderTraversal()">Выполнить</button>
+
+                <div class="result" id="result5">
+                    <div class="result-title">Результат:</div>
+                    <div id="output5">Нажмите кнопку для выполнения</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Решение задач на JavaScript &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // 1. Изменить порядок слов в строке на обратный
+        function reverseWords(s) {
+            return s.split(' ').reverse().join(' ');
+        }
+
+        // 2. Сумма всех четных чисел от 1 до n
+        function sumEvenNumbers(n) {
+            let sum = 0;
+            for (let i = 2; i <= n; i += 2) {
+                sum += i;
+            }
+            return sum;
+        }
+
+        // 3. Проверка является ли последовательность чисел палиндромом
+        function isNumberPalindrome(numbers) {
+            const len = numbers.length;
+            for (let i = 0; i < Math.floor(len / 2); i++) {
+                if (numbers[i] !== numbers[len - 1 - i]) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // 4. Заменить пробелы другим символом
+        function replaceSpaces(str, replacement = '_') {
+            return str.replace(/\s+/g, replacement);
+        }
+
+        // 5. Уровни двоичного дерева (обход по уровням)
+        class TreeNode {
+            constructor(value) {
+                this.value = value;
+                this.left = null;
+                this.right = null;
+            }
+        }
+
+        function levelOrderTraversal(root) {
+            if (!root) return [];
+
+            const result = [];
+            const queue = [root];
+
+            while (queue.length > 0) {
+                const levelSize = queue.length;
+                const currentLevel = [];
+
+                for (let i = 0; i < levelSize; i++) {
+                    const node = queue.shift();
+                    currentLevel.push(node.value);
+
+                    if (node.left) queue.push(node.left);
+                    if (node.right) queue.push(node.right);
+                }
+
+                result.push(currentLevel);
+            }
+
+            return result;
+        }
+
+        // Функции для взаимодействия с HTML
+        function runReverseWords() {
+            const input = document.getElementById('inputString').value;
+            const result = reverseWords(input);
+            document.getElementById('output1').textContent = result;
+        }
+
+        function runSumEvenNumbers() {
+            const n = parseInt(document.getElementById('inputN').value);
+            const result = sumEvenNumbers(n);
+            document.getElementById('output2').textContent = `Сумма четных чисел от 1 до ${n} равна ${result}`;
+        }
+
+        function runIsNumberPalindrome() {
+            const input = document.getElementById('inputNumbers').value;
+            const numbers = input.split(',').map(num => parseInt(num.trim()));
+            const result = isNumberPalindrome(numbers);
+            document.getElementById('output3').textContent =
+                `[${numbers}] - ${result ? 'палиндром' : 'не палиндром'}`;
+        }
+
+        function runReplaceSpaces() {
+            const str = document.getElementById('inputSpacesString').value;
+            const replacement = document.getElementById('inputReplacement').value || '_';
+            const result = replaceSpaces(str, replacement);
+            document.getElementById('output4').textContent = result;
+        }
+
+        function runLevelOrderTraversal() {
+            // Создаем дерево из примера
+            const tree = new TreeNode(1);
+            tree.left = new TreeNode(2);
+            tree.right = new TreeNode(3);
+            tree.left.left = new TreeNode(4);
+            tree.left.right = new TreeNode(5);
+            tree.right.left = new TreeNode(6);
+            tree.right.right = new TreeNode(7);
+
+            const result = levelOrderTraversal(tree);
+            document.getElementById('output5').textContent = JSON.stringify(result);
+        }
+
+        // Инициализация при загрузке страницы
+        window.onload = function() {
+            runReverseWords();
+            runSumEvenNumbers();
+            runIsNumberPalindrome();
+            runReplaceSpaces();
+            runLevelOrderTraversal();
+        };
+    </script>
+</body>
+
+</html>
